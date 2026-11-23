@@ -51,6 +51,12 @@ window.noteCatalog = {
       "path": "posts/一种面向 Agent 的可分支 Session 设计.md"
     },
     {
+      "id": "go-process-thread-goroutine",
+      "date": "2026-09-10",
+      "title": "程序、进程、线程与 goroutine",
+      "path": "posts/进程线程与Goroutine.md"
+    },
+    {
       "id": "phoneagent-state",
       "date": "2026-08-28",
       "title": "Agent 状态与事件驱动架构",
@@ -73,6 +79,18 @@ window.noteCatalog = {
       "date": "2026-08-20",
       "title": "Ubuntu 26.04 上 ChatGPT 桌面端消息发送失败排查",
       "path": "posts/Ubuntu 26.04 上 ChatGPT 桌面端消息发送失败排查.md"
+    },
+    {
+      "id": "go-pointer-addressability",
+      "date": "2026-08-20",
+      "title": "Go 语言指针与可寻址性",
+      "path": "posts/指针与可寻址性.md"
+    },
+    {
+      "id": "context-cancel-ticker-goroutine",
+      "date": "2026-08-10",
+      "title": "Go 并发经典案例：Context 取消、Ticker 与 goroutine 退出同步",
+      "path": "posts/Context取消与Goroutine优雅退出.md"
     },
     {
       "id": "mcp-function-calling-skills",
