@@ -1,51 +1,39 @@
 :root {
   color-scheme: light;
-  --text: #111;
-  --muted: #6b6b6b;
-  --rule: #dedede;
-  --surface: #fff;
-  --accent: #315c83;
+  --text: #202020;
+  --muted: #575757;
+  --rule: #d0d0d0;
+  --link: #0000b0;
+  --visited: #551a8b;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
-  background: var(--surface);
+  background: #fff;
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 16px;
-  line-height: 1.62;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
-
-::selection {
-  background: #e2ebf2;
+  line-height: 1.65;
 }
 
 a {
-  color: inherit;
+  color: var(--link);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
+  text-underline-offset: 0.14em;
 }
 
-a:hover,
-a:focus-visible {
-  text-decoration-thickness: 2px;
+a:visited {
+  color: var(--visited);
 }
 
 a:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 5px;
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
 }
 
 img {
@@ -53,32 +41,33 @@ img {
   height: auto;
 }
 
+h1,
 h2 {
-  margin: 0 0 28px;
-  font-size: 22px;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  line-height: 1.35;
 }
 
-h3 {
-  margin: 4px 0 8px;
-  font-size: 20px;
-  line-height: 1.32;
-  letter-spacing: -0.018em;
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.85rem;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
 }
 
 p {
-  margin: 0 0 16px;
+  margin: 0 0 0.75rem;
 }
 
 .skip-link {
   position: absolute;
   z-index: 1;
-  left: 20px;
-  top: 12px;
-  padding: 8px 16px;
-  background: var(--text);
-  color: #fff;
+  left: 1rem;
+  top: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--rule);
+  background: #fff;
   transform: translateY(-160%);
 }
 
@@ -86,88 +75,63 @@ p {
   transform: translateY(0);
 }
 
-/* The reader keeps its existing Typora theme and reading width. */
+.site-frame,
 .reader-shell,
 .error-shell {
-  width: min(100% - 40px, 680px);
-  margin: 72px auto 64px;
+  width: min(46rem, calc(100% - 2rem));
+  margin-inline: auto;
 }
 
-.reader-shell {
-  margin-top: 52px;
+.site-header {
+  margin-top: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-.reader-toolbar {
-  margin-bottom: 48px;
-  font-size: 15px;
+.site-brand {
+  font-weight: 700;
 }
 
-.reader-title {
-  margin: 0 0 40px;
-  font-size: clamp(30px, 6vw, 44px);
-  line-height: 1.16;
-  letter-spacing: -0.038em;
+.site-brand span,
+.home-header h1 span {
+  margin-left: 0.35em;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
 }
 
-footer {
-  margin-top: 56px;
-  padding-top: 20px;
+.site-frame > main,
+.error-shell {
+  margin-top: 1.25rem;
+}
+
+.site-footer,
+.reader-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding-top: 0.6rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
-footer p {
+.site-footer p,
+.reader-footer p {
   margin: 0;
 }
 
-.reader-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.reader-window .typora-github .reader-meta {
-  margin: 0 0 6px;
-  color: var(--muted);
-  font-size: 14px;
-  letter-spacing: 0.01em;
-  font-variant-numeric: tabular-nums;
-}
-
-.plain-article h1 {
-  margin: 0 0 20px;
-  font-size: clamp(32px, 7vw, 48px);
-  letter-spacing: -0.04em;
-}
-
-@media (max-width: 620px) {
-  .reader-shell,
-  .error-shell {
-    width: min(100% - 32px, 680px);
-    margin-top: 40px;
-  }
-
-  .reader-title {
-    margin-bottom: 32px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 @media print {
+  .site-frame,
   .reader-shell,
   .error-shell {
     width: 100%;
-    margin: 0;
   }
 
-  .reader-toolbar,
-  footer,
+  .site-header,
+  .site-footer,
+  .reader-footer,
   .skip-link {
     display: none;
   }

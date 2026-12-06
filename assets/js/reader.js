@@ -1,6 +1,7 @@
 (() => {
   const article = document.querySelector("#article");
   const titleNode = document.querySelector("#reader-title");
+  const outline = document.querySelector("#reader-outline");
   const noteId = new URLSearchParams(location.search).get("id") || "";
   const note = window.noteCatalog?.notes?.find((item) => item.id === noteId);
   const vditorRoot = new URL("../assets/vendor/vditor", location.href).href.replace(/\/$/, "");
@@ -130,6 +131,38 @@
     time.textContent = note.date;
     meta.append(time, ` · 约 ${estimateMinutes(markdown)} 分钟`);
     article.prepend(meta);
+    return meta;
+  }
+
+  function renderOutline(afterNode) {
+    const anchors = article.querySelectorAll("h2 > a.vditor-anchor[id]");
+    if (anchors.length < 3) return;
+
+    const list = document.createElement("ul");
+    for (const anchor of anchors) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `#${encodeURIComponent(anchor.id)}`;
+      link.textContent = anchor.parentElement.textContent.trim();
+      item.append(link);
+      list.append(item);
+    }
+    document.querySelector("#reader-outline-links").append(list);
+    afterNode.after(outline);
+    outline.hidden = false;
+  }
+
+  function scrollToRequestedSection() {
+    if (!location.hash) return;
+    let fragment;
+    try {
+      fragment = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return;
+    }
+    // Vditor uses the unprefixed slug in its heading links.
+    const target = document.getElementById(fragment) || document.getElementById(`vditorAnchor-${fragment}`);
+    if (article.contains(target)) target.scrollIntoView();
   }
 
   async function renderMarkdown(markdown, requestUrl) {
@@ -181,7 +214,7 @@
       const raw = await response.text();
       const markdown = raw.replace(/^(?:\uFEFF)?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "");
       await renderMarkdown(markdown, requestUrl);
-      prependMeta(markdown);
+      const meta = prependMeta(markdown);
 
       const firstHeading = article.querySelector("h1, h2");
       const title = firstHeading?.textContent.trim() || note.title;
@@ -191,6 +224,8 @@
       titleNode.hidden = firstHeading?.tagName === "H1";
       if (!titleNode.hidden) titleNode.textContent = title;
       resolveRelativeUrls(requestUrl);
+      renderOutline(titleNode.hidden ? firstHeading : meta);
+      scrollToRequestedSection();
     } catch (error) {
       console.error("Note rendering failed", error);
       fail(error.message || "Markdown 文件读取失败。");
