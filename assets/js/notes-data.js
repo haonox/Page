@@ -3,6 +3,12 @@
 window.noteCatalog = {
   "notes": [
     {
+      "id": "ubuntu-chatgpt-desktop",
+      "date": "2026-12-09",
+      "title": "Ubuntu 26.04 上 ChatGPT 桌面端启动与代理问题排查",
+      "path": "posts/Ubuntu 26.04 上 ChatGPT 桌面端启动与代理问题排查.md"
+    },
+    {
       "id": "mcp-sqlite",
       "date": "2026-10-25",
       "title": "从一次数据库查询理解 MCP：协议、进程通信与模型工具调用",
