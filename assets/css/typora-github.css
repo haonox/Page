@@ -1,9 +1,5 @@
 /* Article styling based on Typora's built-in GitHub theme. Keep these rules
    scoped to the reader so the home page retains its layout. */
-.reader-shell {
-  margin-top: 1.25rem;
-}
-
 .reader-outline {
   margin: 1rem 0;
   font-size: 0.9rem;
@@ -12,11 +8,6 @@
 .reader-outline summary {
   cursor: pointer;
   font-weight: 700;
-}
-
-.reader-outline summary:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 3px;
 }
 
 .reader-window .vditor-anchor {
@@ -43,13 +34,10 @@
   overflow-wrap: break-word;
 }
 
-.reader-window .typora-github a {
+.reader-window .typora-github a,
+.reader-window .typora-github a:visited {
   color: var(--link);
   text-decoration: underline;
-}
-
-.reader-window .typora-github a:visited {
-  color: var(--visited);
 }
 
 .reader-window .typora-github h1,

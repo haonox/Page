@@ -116,20 +116,13 @@
     });
   }
 
-  function estimateMinutes(markdown) {
-    const prose = markdown.replace(/(?:```|~~~)[\s\S]*?(?:```|~~~)/g, " ");
-    const cjk = (prose.match(/[\u3400-\u9fff]/g) || []).length;
-    const words = (prose.replace(/[\u3400-\u9fff]/g, " ").match(/[A-Za-z0-9][A-Za-z0-9'’._-]*/g) || []).length;
-    return Math.max(1, Math.round(cjk / 350 + words / 220));
-  }
-
-  function prependMeta(markdown) {
+  function prependPublicationDate() {
     const meta = document.createElement("p");
     const time = document.createElement("time");
     meta.className = "reader-meta";
     time.dateTime = note.date;
     time.textContent = note.date;
-    meta.append(time, ` · 约 ${estimateMinutes(markdown)} 分钟`);
+    meta.append(time);
     article.prepend(meta);
     return meta;
   }
@@ -214,7 +207,7 @@
       const raw = await response.text();
       const markdown = raw.replace(/^(?:\uFEFF)?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "");
       await renderMarkdown(markdown, requestUrl);
-      const meta = prependMeta(markdown);
+      const meta = prependPublicationDate();
 
       const firstHeading = article.querySelector("h1, h2");
       const title = firstHeading?.textContent.trim() || note.title;
