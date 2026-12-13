@@ -47,83 +47,22 @@
     });
   }
 
-  async function prepareMermaid(markdown) {
-    if (!/^[ \t]*(?:```|~~~)mermaid\b/im.test(markdown)) return;
-
+  async function prepareMermaid() {
     await loadScript(`${vditorRoot}/dist/js/mermaid/mermaid.min.js`, "vditorMermaidScript");
     if (!window.mermaid?.initialize) throw new Error("Mermaid 渲染器加载失败");
 
     const initialize = window.mermaid.initialize.bind(window.mermaid);
-    window.mermaid.initialize = (options) => initialize({
-      ...options,
-      securityLevel: "strict",
-      // Mermaid scopes themeCSS to each generated SVG. Match each diagram type separately.
-      themeCSS: `
-        &[aria-roledescription^="flowchart"] {
-          .node :is(rect, circle, ellipse, polygon, path) {
-            fill: #f8f9fa;
-            stroke: #333;
-            stroke-width: 1.5px;
-          }
-
-          .cluster rect {
-            fill: #fff;
-            stroke: #adb5bd;
-          }
-
-          .edgeLabel, .labelBkg {
-            background-color: #f8f9fa;
-          }
-
-          .edgeLabel rect {
-            fill: #f8f9fa;
-          }
-        }
-
-        &[aria-roledescription="sequence"] {
-          rect.actor {
-            fill: #f8f9fa;
-            stroke: #333;
-            stroke-width: 1.5px;
-            rx: 0;
-            ry: 0;
-          }
-
-          .actor-line, line[id^="actor"], .loopLine {
-            stroke: #adb5bd;
-          }
-
-          .messageLine0, .messageLine1 {
-            stroke: #333;
-          }
-
-          #arrowhead path, #crosshead path, #filled-head path {
-            fill: #333;
-            stroke: #333;
-          }
-
-          .note, .labelBox, .activation0, .activation1, .activation2 {
-            fill: #f8f9fa;
-            stroke: #adb5bd;
-          }
-
-          text.actor > tspan, .messageText, .labelText > tspan,
-          .loopText > tspan, .noteText > tspan {
-            fill: #333;
-          }
-        }
-      `,
-    });
+    window.mermaid.initialize = (options) => initialize({ ...options, securityLevel: "strict" });
   }
 
-  function prependPublicationDate() {
+  function insertPublicationDate(heading) {
     const meta = document.createElement("p");
     const time = document.createElement("time");
-    meta.className = "reader-meta";
     time.dateTime = note.date;
     time.textContent = note.date;
     meta.append(time);
-    article.prepend(meta);
+    if (heading) heading.after(meta);
+    else article.prepend(meta);
     return meta;
   }
 
@@ -159,37 +98,35 @@
   }
 
   async function renderMarkdown(markdown, requestUrl) {
-    if (!window.Vditor?.preview) throw new Error("Markdown 渲染器加载失败");
-    await prepareMermaid(markdown);
-
-    await window.Vditor.preview(article, markdown, {
-      mode: "light",
-      lang: "zh_CN",
+    if (!window.Vditor?.md2html) throw new Error("Markdown 渲染器加载失败");
+    const math = { engine: "KaTeX", inlineDigit: true };
+    article.innerHTML = await window.Vditor.md2html(markdown, {
       cdn: vditorRoot,
       anchor: 1,
-      hljs: {
-        enable: true,
-        lineNumber: false,
-        style: "github",
-      },
-      math: {
-        engine: "KaTeX",
-        inlineDigit: true,
-      },
+      math,
       markdown: {
         footnotes: true,
         gfmAutoLink: true,
         linkBase: new URL(".", requestUrl).href,
         sanitize: true,
       },
-      render: {
-        media: { enable: false },
-      },
-      theme: {
-        current: "light",
-        path: `${vditorRoot}/dist/css/content-theme`,
-      },
     });
+    // Keep the fragment targets without the preview theme's heading icons.
+    article.querySelectorAll("a.vditor-anchor[id]").forEach((anchor) => {
+      anchor.replaceChildren();
+      anchor.removeAttribute("href");
+    });
+    article.querySelectorAll("table").forEach((table) => {
+      const scroll = document.createElement("div");
+      scroll.className = "table-scroll";
+      table.before(scroll);
+      scroll.append(table);
+    });
+    window.Vditor.mathRender(article, { cdn: vditorRoot, math });
+    if (article.querySelector(".language-mermaid")) {
+      await prepareMermaid();
+      window.Vditor.mermaidRender(article, vditorRoot);
+    }
   }
 
   async function load() {
@@ -207,23 +144,22 @@
       const raw = await response.text();
       const markdown = raw.replace(/^(?:\uFEFF)?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "");
       await renderMarkdown(markdown, requestUrl);
-      const meta = prependPublicationDate();
-
       const firstHeading = article.querySelector("h1, h2");
       const title = firstHeading?.textContent.trim() || note.title;
       document.title = `${title} · Wenhao Liu`;
-      // Keep the Markdown h1 inside the article so it receives the same
-      // theme styling and heading anchors as a Typora HTML export.
       titleNode.hidden = firstHeading?.tagName === "H1";
       if (!titleNode.hidden) titleNode.textContent = title;
+      const meta = insertPublicationDate(titleNode.hidden ? firstHeading : null);
       resolveRelativeUrls(requestUrl);
-      renderOutline(titleNode.hidden ? firstHeading : meta);
+      renderOutline(meta);
       scrollToRequestedSection();
+      window.addEventListener("hashchange", scrollToRequestedSection);
     } catch (error) {
       console.error("Note rendering failed", error);
       fail(error.message || "Markdown 文件读取失败。");
     }
   }
 
+  titleNode.textContent = "正在载入…";
   load();
 })();

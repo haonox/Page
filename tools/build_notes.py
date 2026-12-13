@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate posts/*.md metadata and generate assets/js/notes-data.js.
+"""Validate posts/*.md and generate the homepage index and reader catalog.
 
 Usage (from the repository root):
     python3 tools/build_notes.py
@@ -11,12 +11,16 @@ import json
 import re
 import sys
 from datetime import datetime
+from html import escape
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "posts"
 OUT_PATH = ROOT / "assets" / "js" / "notes-data.js"
+HOME_PATH = ROOT / "index.html"
+NOTES_START = "      <!-- BEGIN GENERATED NOTES -->\n"
+NOTES_END = "      <!-- END GENERATED NOTES -->\n"
 
 VALID_FIELDS = {"id", "date", "title"}
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -187,6 +191,24 @@ def render_catalog(notes):
     ])
 
 
+def render_homepage(source, notes):
+    before, _, rest = source.partition(NOTES_START)
+    _, end, after = rest.partition(NOTES_END)
+    if not end or source.count(NOTES_START) != 1 or source.count(NOTES_END) != 1:
+        raise ValueError("首页必须有且只有一组笔记列表生成标记")
+
+    lines = ["      <ul>"]
+    for note in notes:
+        date = note["date"]
+        title = escape(note["title"])
+        lines.append(
+            f'        <li><time datetime="{date}">{date}</time> — '
+            f'<a href="notes/reader.html?id={note["id"]}">{title}</a></li>'
+        )
+    lines.append("      </ul>")
+    return before + NOTES_START + "\n".join(lines) + "\n" + NOTES_END + after
+
+
 def main():
     parser = argparse.ArgumentParser(description="校验笔记元数据并生成列表数据")
     parser.add_argument("--check", action="store_true", help="只检查生成文件是否为最新，不写入文件")
@@ -199,19 +221,28 @@ def main():
         print(f"校验失败：共 {len(errors)} 个错误", file=sys.stderr)
         return 1
 
-    generated = render_catalog(notes)
-    if args.check:
-        current = OUT_PATH.read_text(encoding="utf-8") if OUT_PATH.exists() else ""
-        if current != generated:
-            print(f"错误: {OUT_PATH.relative_to(ROOT)} 不是最新，请运行 python3 tools/build_notes.py", file=sys.stderr)
-            return 1
-        print(f"检查通过：{len(notes)} 篇笔记，生成文件为最新")
-        return 0
+    try:
+        homepage = render_homepage(HOME_PATH.read_text(encoding="utf-8"), notes)
+    except (OSError, ValueError) as error:
+        print(f"错误: {error}", file=sys.stderr)
+        return 1
 
-    temporary = OUT_PATH.with_suffix(f"{OUT_PATH.suffix}.tmp")
-    temporary.write_text(generated, encoding="utf-8")
-    temporary.replace(OUT_PATH)
-    print(f"已生成 {OUT_PATH.relative_to(ROOT)}：{len(notes)} 篇笔记")
+    changed = []
+    for path, generated in ((OUT_PATH, render_catalog(notes)), (HOME_PATH, homepage)):
+        if path.exists() and path.read_text(encoding="utf-8") == generated:
+            continue
+        changed.append(path.relative_to(ROOT))
+        if not args.check:
+            temporary = path.with_suffix(f"{path.suffix}.tmp")
+            temporary.write_text(generated, encoding="utf-8")
+            temporary.replace(path)
+
+    if args.check and changed:
+        files = ", ".join(map(str, changed))
+        print(f"错误: {files} 不是最新，请运行 python3 tools/build_notes.py", file=sys.stderr)
+        return 1
+
+    print(f"{'检查通过' if args.check else '已更新首页列表和阅读器索引'}：{len(notes)} 篇笔记")
     return 0
 
 

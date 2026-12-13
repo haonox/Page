@@ -1,10 +1,10 @@
 # Wenhao Liu — Static Personal Website
 
-纯静态个人技术网站，不需要 Node.js、数据库或构建步骤。页面使用语义化 HTML 和共享 CSS；笔记由自托管的 Vditor 静态预览引擎呈现。
+静态个人技术网站，部署不需要 Node.js、数据库或构建步骤。首页和笔记列表直接以 HTML 提供；文章页用自托管的 Vditor 读取 Markdown。
 
 ## 视觉设计
 
-网站采用白底、单栏和带下划线的文字链接。首页按关于我、全部笔记和项目排列。共享样式位于 `assets/css/base.css`，首页样式位于 `assets/css/home.css`。阅读器使用 Typora GitHub 风格的正文排版，并为至少有三个二级标题的文章在篇首生成可折叠的目录。
+网站采用浏览器原生的标题、列表、文字链接和水平分隔线，不使用网站图标和外部排版主题。首页按关于、项目、笔记排列。内联 CSS 用于统一链接颜色，并防止文章里的图片、代码、表格和公式在窄屏上撑开页面。至少有三个二级标题的文章在篇首提供可折叠的目录。
 
 ## 页面
 
@@ -12,9 +12,9 @@
 - `notes/index.html`：将旧笔记列表地址跳转至首页笔记区
 - `notes/reader.html`：Markdown 笔记阅读器
 - `posts/`：Markdown 原文与笔记图片；新增正文继续放在这里
-- `assets/vendor/vditor/`：Vditor 3.10.6 静态预览运行时，包含 Markdown、KaTeX、Mermaid 和代码高亮资源
+- `assets/vendor/vditor/`：自托管的 Vditor 3.10.6 运行时，用于 Markdown、KaTeX 和 Mermaid
 
-首页和阅读器共用生成的 `assets/js/notes-data.js`。首页由 `assets/js/notes-list.js` 渲染文章列表，标题链接使用 `notes/reader.html?id=…` 格式。
+首页的笔记列表由 `tools/build_notes.py` 写入 HTML。文章链接使用 `notes/reader.html?id=…`，阅读器使用同一脚本生成的 `assets/js/notes-data.js` 来定位 Markdown 原文。
 
 ## 笔记管理
 
@@ -38,7 +38,7 @@ python3 tools/build_notes.py
 
 `id` 和 `date` 是已发布笔记的必填字段。`id` 是用于公开链接的稳定短标识，只能包含小写字母、数字和连字符，并且不能重复；`date` 必须是真实的 `YYYY-MM-DD` 日期。`title` 省略时取正文首个一级标题。
 
-脚本会严格校验所有元数据，同时检查未闭合的代码围栏和失效的本地图片引用，再重新生成 `assets/js/notes-data.js`。该生成文件需要和代码一起提交，不要手动编辑。CI 或提交前可以使用下面的命令检查数据是否为最新：
+脚本会校验元数据、代码围栏和本地图片引用，再更新首页生成区和 `assets/js/notes-data.js`。新增或修改笔记后，将这些生成结果与原文一并提交。可以用下面的命令检查生成结果是否为最新：
 
 ```bash
 python3 tools/build_notes.py --check
@@ -62,4 +62,4 @@ python3 -m http.server 8000
 4. 选择 `main` 分支和 `/ (root)` 目录。
 5. 保存并等待部署完成。
 
-所有站内资源均使用相对路径。阅读器由 Vditor 统一解析并安全输出 CommonMark/GFM；`assets/css/typora-github.css` 参照 Typora 默认 GitHub 主题处理正文的标题、表格、引用和代码样式，并将行宽限制在适合长文阅读的范围内。共享的 `base.css` 负责网站外框与阅读器页头页脚。阅读器仍会修正正文中的相对链接和图片路径，并按需渲染 KaTeX 公式、Mermaid 图表与代码高亮；Mermaid 保持 `strict` 安全级别。运行时不依赖 CDN。Vditor 资源当前固定为 `3.10.6`，升级时需同步更新 HTML 中的版本标记并回归检查公式、图表和代码块。
+阅读器用 Vditor 解析并净化 CommonMark/GFM 输出，修正正文中的相对链接和图片路径，按需渲染 KaTeX 公式和 Mermaid 图表。代码用原生 HTML 等宽文本显示。Mermaid 使用 `strict` 安全级别。运行时不依赖 CDN。升级 Vditor 时，需要同步更新 HTML 的版本标记并检查公式、图表和代码块。
