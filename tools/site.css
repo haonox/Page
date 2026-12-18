@@ -1,0 +1,147 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../index.html";
+@source "../404.html";
+@source "../notes/reader.html";
+@plugin "@tailwindcss/typography";
+
+:root {
+  color-scheme: light;
+  --ink: #202a35;
+  --muted: #596472;
+  --line: #dce1e6;
+  --surface: #f6f7f9;
+  --link: #234d90;
+}
+
+body {
+  margin: 0;
+  background: #fcfcfb;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: 51rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem) 2rem;
+}
+
+a:link, a:visited {
+  color: var(--link);
+  text-underline-offset: 0.16em;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline-offset: 4px; }
+
+.site-header, .reader-nav {
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(1.85rem, 6vw, 2.6rem);
+  line-height: 1.25;
+}
+
+.site-header small {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font: 400 1rem/1.4 Georgia, serif;
+}
+
+.reader-nav, .site-footer { font-size: 0.875rem; }
+
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.site-footer p { margin: 0; }
+
+.prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: #172331;
+  --tw-prose-links: var(--link);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quote-borders: #a7b9cf;
+  max-width: none;
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+}
+
+.prose h1 {
+  margin-bottom: 0.55em;
+  font-size: clamp(1.75rem, 4.8vw, 2.4rem);
+  line-height: 1.34;
+}
+
+.prose h2 { line-height: 1.45; }
+.prose a { font-weight: 500; }
+.prose hr { margin-block: 1.75rem; border: 0; border-top: 1px solid var(--line); }
+.prose > section > h2 { margin-top: 0; }
+#about h3 { margin-block: 1.25em 0.45em; }
+#about ul { margin-top: 0.5em; }
+#about li { margin-block: 0.25em; }
+
+#posts ul { padding: 0; list-style: none; }
+#posts li { margin: 0; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+#posts li:last-child { border-bottom: 0; }
+#posts time, .article-date {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .article-date { margin-top: 0; }
+
+#reader-outline {
+  margin-block: 1.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+
+#reader-outline summary { color: var(--ink); cursor: pointer; font-weight: 600; }
+#reader-outline ul { margin-bottom: 0.45rem; }
+
+.prose blockquote {
+  margin-inline: 0;
+  border-inline-start: 0.25rem solid var(--tw-prose-quote-borders);
+  font-style: normal;
+}
+.prose blockquote p::before, .prose blockquote p::after,
+.prose code::before, .prose code::after { content: none; }
+
+.prose :not(pre) > code {
+  border-radius: 0.2rem;
+  background: #ebeff4;
+  padding: 0.1em 0.25em;
+  font-weight: 500;
+}
+
+.prose pre {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+.table-scroll, .katex-display, .language-mermaid { overflow-x: auto; }
+.table-scroll { margin-block: 1.5rem; }
+.prose table { margin: 0; border-collapse: collapse; }
+.prose th, .prose td { border: 1px solid #cbd3dd; padding: 0.45em 0.65em; }
+.prose thead { background: #ebeff4; }
+.prose img { max-width: 100%; height: auto; }
+.language-mermaid { margin-block: 1.5rem; }

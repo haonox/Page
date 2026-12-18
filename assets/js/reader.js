@@ -57,6 +57,7 @@
 
   function insertPublicationDate(heading) {
     const meta = document.createElement("p");
+    meta.className = "article-date";
     const time = document.createElement("time");
     time.dateTime = note.date;
     time.textContent = note.date;
@@ -123,7 +124,9 @@
       scroll.append(table);
     });
     window.Vditor.mathRender(article, { cdn: vditorRoot, math });
-    if (article.querySelector(".language-mermaid")) {
+    const diagrams = article.querySelectorAll(".language-mermaid");
+    if (diagrams.length > 0) {
+      diagrams.forEach((diagram) => diagram.classList.add("not-prose"));
       await prepareMermaid();
       window.Vditor.mermaidRender(article, vditorRoot);
     }
