@@ -164,5 +164,10 @@
   }
 
   titleNode.textContent = "正在载入…";
+  if (note?.category === "essay") {
+    const sectionLink = document.querySelector("#reader-section");
+    sectionLink.href = "../#essays";
+    sectionLink.textContent = "全部随笔";
+  }
   load();
 })();

@@ -92,10 +92,10 @@ a:focus-visible, summary:focus-visible { outline-offset: 4px; }
 #about ul { margin-top: 0.5em; }
 #about li { margin-block: 0.25em; }
 
-#posts ul { padding: 0; list-style: none; }
-#posts li { margin: 0; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
-#posts li:last-child { border-bottom: 0; }
-#posts time, .article-date {
+.entry-list ul { padding: 0; list-style: none; }
+.entry-list li { margin: 0; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+.entry-list li:last-child { border-bottom: 0; }
+.entry-list time, .article-date {
   color: var(--muted);
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;

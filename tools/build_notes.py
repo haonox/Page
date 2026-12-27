@@ -19,10 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "posts"
 OUT_PATH = ROOT / "assets" / "js" / "notes-data.js"
 HOME_PATH = ROOT / "index.html"
-NOTES_START = "      <!-- BEGIN GENERATED NOTES -->\n"
-NOTES_END = "      <!-- END GENERATED NOTES -->\n"
+HOME_SECTIONS = {"note": "NOTES", "essay": "ESSAYS"}
 
-VALID_FIELDS = {"id", "date", "title"}
+VALID_FIELDS = {"id", "date", "title", "category"}
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 FRONT_MATTER_RE = re.compile(r"\A(?:\uFEFF)?---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.DOTALL)
@@ -169,12 +168,17 @@ def collect_notes():
         if not title or not title.strip():
             errors.append(f"{path.name}: title 缺失且正文没有一级标题")
 
+        category = fields.get("category", "note")
+        if category not in HOME_SECTIONS:
+            errors.append(f"{path.name}: category 必须是 note 或 essay")
+
         if ID_RE.fullmatch(note_id) and validate_date(date) and title and title.strip():
             notes.append({
                 "id": note_id,
                 "date": date,
                 "title": title,
                 "path": f"posts/{path.name}",
+                "category": category,
             })
 
     notes.sort(key=lambda note: (note["date"], note["title"]), reverse=True)
@@ -191,11 +195,13 @@ def render_catalog(notes):
     ])
 
 
-def render_homepage(source, notes):
-    before, _, rest = source.partition(NOTES_START)
-    _, end, after = rest.partition(NOTES_END)
-    if not end or source.count(NOTES_START) != 1 or source.count(NOTES_END) != 1:
-        raise ValueError("首页必须有且只有一组笔记列表生成标记")
+def render_home_section(source, notes, marker):
+    start = f"      <!-- BEGIN GENERATED {marker} -->\n"
+    end = f"      <!-- END GENERATED {marker} -->\n"
+    before, _, rest = source.partition(start)
+    _, closing_marker, after = rest.partition(end)
+    if not closing_marker or source.count(start) != 1 or source.count(end) != 1:
+        raise ValueError(f"首页必须有且只有一组 {marker} 列表生成标记")
 
     lines = ["      <ul>"]
     for note in notes:
@@ -206,7 +212,7 @@ def render_homepage(source, notes):
             f'<a href="notes/reader.html?id={note["id"]}">{title}</a></li>'
         )
     lines.append("      </ul>")
-    return before + NOTES_START + "\n".join(lines) + "\n" + NOTES_END + after
+    return before + start + "\n".join(lines) + "\n" + end + after
 
 
 def main():
@@ -222,7 +228,10 @@ def main():
         return 1
 
     try:
-        homepage = render_homepage(HOME_PATH.read_text(encoding="utf-8"), notes)
+        homepage = HOME_PATH.read_text(encoding="utf-8")
+        for category, marker in HOME_SECTIONS.items():
+            entries = [note for note in notes if note["category"] == category]
+            homepage = render_home_section(homepage, entries, marker)
     except (OSError, ValueError) as error:
         print(f"错误: {error}", file=sys.stderr)
         return 1
@@ -242,7 +251,7 @@ def main():
         print(f"错误: {files} 不是最新，请运行 python3 tools/build_notes.py", file=sys.stderr)
         return 1
 
-    print(f"{'检查通过' if args.check else '已更新首页列表和阅读器索引'}：{len(notes)} 篇笔记")
+    print(f"{'检查通过' if args.check else '已更新首页列表和阅读器索引'}：{len(notes)} 篇文章")
     return 0
 
 
