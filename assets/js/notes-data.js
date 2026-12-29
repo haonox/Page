@@ -4,16 +4,9 @@ window.noteCatalog = {
   "notes": [
     {
       "id": "creative-illusion-in-the-ai-era",
-      "date": "2026-12-29",
+      "date": "2026-12-19",
       "title": "AI 时代的创造性幻觉",
       "path": "posts/AI 时代的创造性幻觉.md",
-      "category": "essay"
-    },
-    {
-      "id": "zombie-culture-and-religion",
-      "date": "2026-12-27",
-      "title": "当死者重新站立：丧尸文化背后的宗教隐喻",
-      "path": "posts/当死者重新站立：丧尸文化背后的宗教隐喻.md",
       "category": "essay"
     },
     {
@@ -22,6 +15,13 @@ window.noteCatalog = {
       "title": "Ubuntu 26.04 上 ChatGPT 桌面端启动与代理问题排查",
       "path": "posts/Ubuntu 26.04 上 ChatGPT 桌面端启动与代理问题排查.md",
       "category": "note"
+    },
+    {
+      "id": "zombie-culture-and-religion",
+      "date": "2026-11-27",
+      "title": "当死者重新站立：丧尸文化背后的宗教隐喻",
+      "path": "posts/当死者重新站立：丧尸文化背后的宗教隐喻.md",
+      "category": "essay"
     },
     {
       "id": "mcp-sqlite",

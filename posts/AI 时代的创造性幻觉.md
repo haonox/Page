@@ -1,6 +1,6 @@
 ---
 id: creative-illusion-in-the-ai-era
-date: 2026-12-29
+date: 2026-12-19
 category: essay
 ---
 
