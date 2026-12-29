@@ -1,17 +1,19 @@
 (() => {
   const article = document.querySelector("#article");
-  const titleNode = document.querySelector("#reader-title");
+  let titleNode = document.querySelector("#reader-title");
   const outline = document.querySelector("#reader-outline");
   const noteId = new URLSearchParams(location.search).get("id") || "";
   const note = window.noteCatalog?.notes?.find((item) => item.id === noteId);
+  const isEssay = note?.category === "essay";
   const vditorRoot = new URL("../assets/vendor/vditor", location.href).href.replace(/\/$/, "");
   const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   }[char]));
 
   function fail(message) {
-    titleNode.hidden = false;
-    titleNode.textContent = "无法打开这篇笔记";
+    titleNode.textContent = "无法打开这篇文章";
+    outline.hidden = true;
+    document.querySelector(".article-header time").hidden = true;
     article.innerHTML = `<p>${escapeHtml(message)}</p>`;
   }
 
@@ -55,34 +57,108 @@
     window.mermaid.initialize = (options) => initialize({ ...options, securityLevel: "strict" });
   }
 
-  function insertPublicationDate(heading) {
-    const meta = document.createElement("p");
-    meta.className = "article-date";
-    const time = document.createElement("time");
-    time.dateTime = note.date;
-    time.textContent = note.date;
-    meta.append(time);
-    if (heading) heading.after(meta);
-    else article.prepend(meta);
-    return meta;
+  function renderHeader() {
+    const heading = article.querySelector("h1");
+    if (heading) {
+      // Keep the original Markdown heading and both of Vditor's fragment IDs.
+      titleNode.replaceWith(heading);
+      titleNode = heading;
+    } else {
+      titleNode.textContent = note.title;
+    }
+    document.title = `${heading?.textContent.trim() || note.title} · Wenhao Liu`;
+    const meta = document.querySelector(".article-header time");
+    meta.dateTime = note.date;
+    meta.textContent = note.date;
+    meta.hidden = false;
   }
 
-  function renderOutline(afterNode) {
-    const anchors = article.querySelectorAll("h2 > a.vditor-anchor[id]");
-    if (anchors.length < 3) return;
+  function renderOutline() {
+    const headings = [...article.querySelectorAll("h2[id]")];
+    if (isEssay || !headings.length) return;
 
-    const list = document.createElement("ul");
-    for (const anchor of anchors) {
-      const item = document.createElement("li");
+    const nav = document.querySelector("#reader-outline-links");
+    const links = headings.map(heading => {
       const link = document.createElement("a");
-      link.href = `#${encodeURIComponent(anchor.id)}`;
-      link.textContent = anchor.parentElement.textContent.trim();
-      item.append(link);
-      list.append(item);
-    }
-    document.querySelector("#reader-outline-links").append(list);
-    afterNode.after(outline);
+      link.href = `#${encodeURIComponent(heading.id)}`;
+      link.textContent = heading.textContent.trim();
+      nav.append(link);
+      return link;
+    });
     outline.hidden = false;
+    const narrow = matchMedia("(max-width: 1150px)");
+    const syncOutline = () => { outline.open = !narrow.matches; };
+    narrow.addEventListener("change", syncOutline);
+    syncOutline();
+
+    let current;
+    function updateCurrent() {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const threshold = atEnd ? window.innerHeight : window.innerHeight * 0.35;
+      const index = headings.findLastIndex(heading => heading.getBoundingClientRect().top <= threshold);
+      const link = links[Math.max(0, index)];
+      if (current === link) return;
+      current?.removeAttribute("aria-current");
+      current = link;
+      current.setAttribute("aria-current", "location");
+      if (!narrow.matches) {
+        const offset = link.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+        if (offset < 0 || offset + link.offsetHeight > nav.clientHeight) {
+          nav.scrollTop += offset - nav.clientHeight / 2;
+        }
+      }
+    }
+    window.addEventListener("scroll", updateCurrent, { passive: true });
+    window.addEventListener("resize", updateCurrent);
+    updateCurrent();
+  }
+
+  async function copyCode(button, code) {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = "已复制";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "请手动复制";
+    }
+    setTimeout(() => { button.textContent = "复制"; }, 1500);
+  }
+
+  async function renderCode() {
+    const blocks = article.querySelectorAll("pre > code:not(.language-mermaid):not(.language-math)");
+    if (!blocks.length) return;
+    const toHighlight = [];
+    for (const code of blocks) {
+      const pre = code.parentElement;
+      const box = document.createElement("div");
+      box.className = "codebox";
+      const bar = document.createElement("div");
+      bar.className = "codebar";
+      const label = document.createElement("span");
+      const language = code.className.match(/language-([\w+-]+)/)?.[1] || "text";
+      label.textContent = language;
+      if (!/^(text|plain)$/i.test(language)) toHighlight.push({ code, language });
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "复制";
+      button.addEventListener("click", () => copyCode(button, code));
+      bar.append(label, button);
+      pre.before(box);
+      box.append(bar, pre);
+    }
+    if (!toHighlight.length) return;
+    try {
+      await loadScript(`${vditorRoot}/dist/js/highlight.js/highlight.pack.js`, "highlightScript");
+      for (const { code, language } of toHighlight) {
+        if (window.hljs.getLanguage(language)) window.hljs.highlightElement(code);
+      }
+    } catch (error) {
+      console.warn("代码高亮不可用，保留纯文本", error);
+    }
   }
 
   function scrollToRequestedSection() {
@@ -95,7 +171,10 @@
     }
     // Vditor uses the unprefixed slug in its heading links.
     const target = document.getElementById(fragment) || document.getElementById(`vditorAnchor-${fragment}`);
-    if (article.contains(target)) target.scrollIntoView();
+    if (target && document.querySelector("main").contains(target)) {
+      const heading = target.closest("h1, h2, h3, h4, h5, h6");
+      (heading || target).scrollIntoView();
+    }
   }
 
   async function renderMarkdown(markdown, requestUrl) {
@@ -123,18 +202,24 @@
       table.before(scroll);
       scroll.append(table);
     });
+    renderHeader();
+    resolveRelativeUrls(requestUrl);
+    renderOutline();
+    await renderCode();
     window.Vditor.mathRender(article, { cdn: vditorRoot, math });
-    const diagrams = article.querySelectorAll(".language-mermaid");
-    if (diagrams.length > 0) {
-      diagrams.forEach((diagram) => diagram.classList.add("not-prose"));
-      await prepareMermaid();
-      window.Vditor.mermaidRender(article, vditorRoot);
+    if (article.querySelector(".language-mermaid")) {
+      try {
+        await prepareMermaid();
+        window.Vditor.mermaidRender(article, vditorRoot);
+      } catch (error) {
+        console.warn("无法渲染图表，保留 Mermaid 源码", error);
+      }
     }
   }
 
   async function load() {
     if (!note || !/^posts\/[^/\\]+\.md$/i.test(note.path) || note.path.includes("..")) {
-      return fail("没有找到对应的笔记。");
+      return fail("没有找到对应的文章。");
     }
     if (location.protocol === "file:") {
       return fail("浏览器不允许网页直接读取本地 Markdown。请通过本地 HTTP 服务或 GitHub Pages 打开网站。");
@@ -147,14 +232,6 @@
       const raw = await response.text();
       const markdown = raw.replace(/^(?:\uFEFF)?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "");
       await renderMarkdown(markdown, requestUrl);
-      const firstHeading = article.querySelector("h1, h2");
-      const title = firstHeading?.textContent.trim() || note.title;
-      document.title = `${title} · Wenhao Liu`;
-      titleNode.hidden = firstHeading?.tagName === "H1";
-      if (!titleNode.hidden) titleNode.textContent = title;
-      const meta = insertPublicationDate(titleNode.hidden ? firstHeading : null);
-      resolveRelativeUrls(requestUrl);
-      renderOutline(meta);
       scrollToRequestedSection();
       window.addEventListener("hashchange", scrollToRequestedSection);
     } catch (error) {
@@ -164,10 +241,15 @@
   }
 
   titleNode.textContent = "正在载入…";
-  if (note?.category === "essay") {
-    const sectionLink = document.querySelector("#reader-section");
+  const sectionLink = document.querySelector("#reader-section");
+  if (isEssay) {
+    document.querySelector(".reading").classList.add("essay");
     sectionLink.href = "../#essays";
-    sectionLink.textContent = "全部随笔";
+    sectionLink.textContent = "随笔";
+    const back = document.querySelector("#reader-back");
+    back.href = sectionLink.href;
+    back.textContent = "← 返回随笔";
   }
+  document.querySelector(`.sidebar nav a[href$="${sectionLink.hash}"]`).setAttribute("aria-current", "page");
   load();
 })();

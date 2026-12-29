@@ -3,97 +3,168 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Wenhao Liu's notes on agent engineering, Go, and hands-on systems work.">
-  <meta property="og:title" content="Wenhao Liu's Notes">
-  <meta property="og:description" content="Agent engineering, Go, and hands-on systems work.">
+  <meta name="description" content="刘文豪的个人网站，记录后端开发、Agent 系统、工程实践与随笔。">
+  <meta property="og:title" content="刘文豪 / Wenhao Liu">
+  <meta property="og:description" content="个人项目、技术笔记与随笔。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://haonox.github.io/Page/">
   <meta name="twitter:card" content="summary">
-  <title>Wenhao Liu's Website</title>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261227">
+  <title>刘文豪 / Wenhao Liu</title>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261229-3">
 </head>
-<body id="top" class="page">
-  <header class="site-header">
-    <h1>刘文豪 <small lang="en">Wenhao Liu</small></h1>
-  </header>
-  <main id="main-content" class="prose" tabindex="-1">
-    <section id="about" aria-labelledby="about-title">
-      <h2 id="about-title">关于</h2>
-      <p>我是刘文豪，目前在上海大学读通信工程硕士。我关注 Agent 运行时、记忆系统、工具编排与视觉智能体，希望把这些系统做得更容易理解和调试。我也在这里记录 Go 并发、Linux 与网络实践。</p>
-      <p>正在寻找 AI Agent 应用开发方向的实习机会。</p>
-      <p><a href="mailto:flippedliu@outlook.com">Email</a> · <a href="https://github.com/haonox">GitHub</a></p>
+<body id="top">
+  <div class="layout">
+    <header class="sidebar">
+      <a class="identity" href="#home">
+        <span class="name">刘文豪</span>
+        <span class="en" lang="en">Wenhao Liu</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#home">首页</a>
+        <a href="#projects">项目</a>
+        <a href="#notes">技术笔记</a>
+        <a href="#essays">随笔</a>
+      </nav>
+    </header>
+    <main id="main-content">
+      <section id="home" aria-labelledby="home-title">
+        <h1 id="home-title">自我陈述</h1>
+        <p>刘文豪，2025 年本科毕业于上海大学通信与信息工程学院，目前在上海大学攻读工学硕士（学术学位），研究方向为通信，课题聚焦于车路交互场景下的多模态毫米波通信波束预测。</p>
+        <p>尽管目前的课题已经取得了一些阶段性成果，但整个研究过程时常让我感到痛苦。我并不排斥深度学习本身，相反，我认可它作为一种技术手段所具有的价值。我真正难以认同的是，在缺乏充分问题分析和工程动机的情况下，将深度学习强行引入一些基础研究。当研究的重心逐渐从解决实际问题转向追求论文中的性能指标，而工程可行性、系统复杂度和实际应用价值未能得到足够重视时，我很难从这样的研究中获得真正的成就感。这也是促使我重新思考个人技术发展方向的原因之一。</p>
+        <p id="experience">由于学习成绩还算不错，本科期间获得过国家励志奖学金（2024 年），研究生入学时获得上海大学研究生二等奖学金（2025 年），研究生第一年的学习又使我获得了上海大学研究生一等奖学金（2026 年）。</p>
+        <p>相比于这些奖学金，更令我感到满意的是 2026 年参加的两项竞赛，我将它们视为自己技术实践能力的阶段性证明。2026 年 8 月至 10 月，我参加了中国青年科技创新“揭榜挂帅”擂台赛人工智能领域的竞赛，参与多模态遥感大模型的构建，获得国家级二等奖。同年 11 月，我与两位朋友共同参加了“华为杯”中国研究生数学建模竞赛，围绕多模态情绪识别问题展开研究，获得国家级三等奖。</p>
+        <p>2025 年末，我逐渐明确了自己的职业定位：成为一名具备扎实的 Go 后端开发能力、理解大语言模型的基本原理，并能够独立设计和开发可靠 Agent 系统的软件工程师。</p>
+        <p>2026 年，我开始围绕这一职业定位进行系统性的学习。</p>
+        <p>编程语言方面，我主要使用 Go。Go 在语言设计上的简洁性、原生并发机制以及静态编译带来的部署便利性，使我非常喜欢这门语言。在掌握语言基本特性的基础上，我进一步学习了 GMP 调度模型、垃圾回收机制、内存管理、并发编程和网络编程，并逐步将这些知识应用于实际的服务开发。</p>
+        <p>后端技术方面，我围绕 Web 服务、关系型数据库、缓存、消息队列、服务间通信和分布式系统建立自己的知识体系，重点学习了 Gin、RESTful API、MySQL、Redis、Kafka 以及 RPC/gRPC 等技术。相比于单纯掌握框架和中间件的使用方式，我更希望理解这些技术所解决的问题、背后的设计原理，以及它们在实际工程中的适用边界。</p>
+        <p>人工智能方面，依托此前在深度学习领域的学习和科研经历，我逐渐将技术重心转向大语言模型及 Agent 系统的工程化应用，关注 Tool Calling、MCP、RAG、Context Engineering、记忆管理以及 Agent 执行机制。相比于构建一个能够展示基本功能的 Agent，我更关心如何设计一个可靠、可控、可观测且能够长期维护的 Agent 系统，包括模型服务接入、执行引擎、流式响应、任务状态管理等核心工程问题。</p>
+        <p>工程化开发方面，我主要在 Linux 环境下进行开发，使用 Git 进行版本管理，使用 Docker 和 Docker Compose 进行服务容器化部署，同时持续学习和实践自动化测试、性能分析、CI/CD、结构化日志及服务可观测性等相关技术。</p>
+        <p>目前，我正在进一步完善自己的后端技术体系，并同步开发一个具有实际工程价值的项目。我计划于 2027 年 1 月开始投递简历，希望获得一份后端开发、AI 后端或 Agent 平台相关的实习，在真实的企业研发环境中积累工程经验，进一步理解技术如何服务于实际业务。</p>
+        <p>我希望自己能够成为一个长期创造有价值的技术的人。我希望自己不仅能够使用技术，也能够理解技术、判断技术，并在合适的场景下创造技术。</p>
+        <p>对于即将开始的职业生涯，我认为第一份工作的技术成长空间比起薪更加重要。现阶段，我更希望在真实而复杂的工程问题中磨炼自己的能力，逐渐建立起独立分析问题、设计系统和解决问题的能力。</p>
+        <p>至于未来能够走到哪里，我暂时没有一个确切的答案，但我希望自己能够始终保持对技术的好奇心、对工程质量的追求，以及对技术实际价值的独立判断。</p>
+        <p class="date">—— 更新于 2026 年 12 月 29 日，上海市宝山区上大路 99 号，钱伟长图书馆。</p>
+        <p class="contact"><a href="mailto:flippedliu@outlook.com">Email</a> · <a href="https://github.com/haonox">GitHub</a></p>
+      </section>
 
-      <h3 id="experience">教育经历</h3>
-      <ul>
-        <li>2025 — 至今 · 上海大学 · 通信工程硕士研究生</li>
-        <li>2021 — 2025 · 上海大学 · 通信工程本科</li>
-      </ul>
+      <section id="projects" aria-labelledby="projects-title">
+        <h1 id="projects-title">项目</h1>
+        <p class="muted">技术创造与工程实践。</p>
+        <h2>正在开发</h2>
+        <p>后端与 Agent 系统项目 <span class="muted">· 规划中</span></p>
+        <h2>竞赛实践</h2>
+        <ul class="entries">
+          <li><time datetime="2026-10">2026.10</time><div>多模态遥感大模型<small>中国青年科技创新“揭榜挂帅”擂台赛</small></div></li>
+          <li><time datetime="2026-11">2026.11</time><div>多模态情绪识别<small>“华为杯”研究生数学建模竞赛</small></div></li>
+        </ul>
+      </section>
 
-      <h3>一些奖项</h3>
-      <ul>
-        <li>2026 · 中国青年科技创新“揭榜挂帅”擂台赛人工智能领域国家级二等奖</li>
-        <li>2026 · 研究生一等奖学金</li>
-        <li>2025 · 研究生二等奖学金</li>
-        <li>2024 · 国家励志奖学金</li>
-      </ul>
-    </section>
+      <section id="notes" aria-labelledby="notes-title">
+        <h1 id="notes-title">技术笔记</h1>
+        <p class="muted">学习、理解与实践。</p>
+        <!-- BEGIN GENERATED NOTES -->
+        <h2 class="year">2026</h2>
+        <ul class="entries">
+          <li><time datetime="2026-12-09">12-09</time><a href="notes/reader.html?id=ubuntu-chatgpt-desktop">Ubuntu 26.04 上 ChatGPT 桌面端启动与代理问题排查</a></li>
+          <li><time datetime="2026-10-25">10-25</time><a href="notes/reader.html?id=mcp-sqlite">从一次数据库查询理解 MCP：协议、进程通信与模型工具调用</a></li>
+          <li><time datetime="2026-10-25">10-25</time><a href="notes/reader.html?id=go-slice">Go 切片（Slice）知识点梳理</a></li>
+          <li><time datetime="2026-10-18">10-18</time><a href="notes/reader.html?id=decision-paradigms">为什么需要不同的 Agent 决策范式？</a></li>
+          <li><time datetime="2026-10-16">10-16</time><a href="notes/reader.html?id=go-value-reference">Go 中的值类型和引用类型</a></li>
+          <li><time datetime="2026-10-09">10-09</time><a href="notes/reader.html?id=go-worker-pool">Go 并发 Worker Pool 经典代码</a></li>
+          <li><time datetime="2026-10-01">10-01</time><a href="notes/reader.html?id=linux-process-memory">从 python app.py 看懂 Linux 进程与内存</a></li>
+          <li><time datetime="2026-09-17">09-17</time><a href="notes/reader.html?id=tool-orchestration">Agent 多工具编排：从并行调用到可靠执行</a></li>
+          <li><time datetime="2026-09-11">09-11</time><a href="notes/reader.html?id=branchable-session">Agent 的可分支 Session：把对话历史建模为树</a></li>
+          <li><time datetime="2026-09-10">09-10</time><a href="notes/reader.html?id=go-process-thread-goroutine">程序、进程、线程与 goroutine</a></li>
+          <li><time datetime="2026-08-28">08-28</time><a href="notes/reader.html?id=phoneagent-state">Agent 状态与事件驱动架构</a></li>
+          <li><time datetime="2026-08-25">08-25</time><a href="notes/reader.html?id=visual-coordinates">视觉智能体的跨模型坐标协议</a></li>
+          <li><time datetime="2026-08-20">08-20</time><a href="notes/reader.html?id=ubuntu-docker-proxy">Ubuntu 安装 Docker Engine 与本地代理配置</a></li>
+          <li><time datetime="2026-08-20">08-20</time><a href="notes/reader.html?id=ubuntu-chatgpt">Ubuntu 26.04 上 ChatGPT 桌面端消息发送失败排查</a></li>
+          <li><time datetime="2026-08-20">08-20</time><a href="notes/reader.html?id=go-pointer-addressability">Go 语言指针与可寻址性</a></li>
+          <li><time datetime="2026-08-10">08-10</time><a href="notes/reader.html?id=context-cancel-ticker-goroutine">Go 并发经典案例：Context 取消、Ticker 与 goroutine 退出同步</a></li>
+          <li><time datetime="2026-06-15">06-15</time><a href="notes/reader.html?id=mcp-function-calling-skills">理解 MCP、Function Calling 与 Skills：AI Agent 的三种能力机制</a></li>
+          <li><time datetime="2026-06-10">06-10</time><a href="notes/reader.html?id=nat-traversal">NAT Traversal：内网穿透原理</a></li>
+          <li><time datetime="2026-06-01">06-01</time><a href="notes/reader.html?id=function-calling">OpenAI Function Calling：从工具协议到可靠执行循环</a></li>
+          <li><time datetime="2026-05-21">05-21</time><a href="notes/reader.html?id=react">ReAct：让 Agent 在行动与反馈中修正自己</a></li>
+          <li><time datetime="2026-05-09">05-09</time><a href="notes/reader.html?id=proxy-traffic">代理网络的流量链路</a></li>
+          <li><time datetime="2026-04-30">04-30</time><a href="notes/reader.html?id=pytorch-ops">PyTorch 高频核心算子</a></li>
+          <li><time datetime="2026-04-16">04-16</time><a href="notes/reader.html?id=linux-basics">一些 Linux 基础使用命令</a></li>
+          <li><time datetime="2026-04-06">04-06</time><a href="notes/reader.html?id=llm-memory">Agent 的记忆系统：从上下文到可检索状态</a></li>
+        </ul>
+        <h2 class="year">2025</h2>
+        <ul class="entries">
+          <li><time datetime="2025-09-20">09-20</time><a href="notes/reader.html?id=python-async">Python Async/Await：协程与异步编程</a></li>
+          <li><time datetime="2025-08-23">08-23</time><a href="notes/reader.html?id=mf5681">海康威视 MF5681（800 万 4K USB 摄像头）Ubuntu 使用记录</a></li>
+          <li><time datetime="2025-06-15">06-15</time><a href="notes/reader.html?id=seed-42">为什么随机种子常用 42？</a></li>
+        </ul>
+        <!-- END GENERATED NOTES -->
+      </section>
 
-    <hr>
-    <section id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">项目</h2>
-      <p><a href="https://haonox.github.io/PhoneAgent/">vPhone</a> 是面向 Android 的端侧纯视觉 Agent，用最小运行时串联观察、推理、动作执行与验证。<a href="https://github.com/haonox/vPhone">源代码</a></p>
-    </section>
+      <section id="essays" aria-labelledby="essays-title">
+        <h1 id="essays-title">随笔</h1>
+        <p class="muted">关于技术之外的思考与记录。</p>
+        <!-- BEGIN GENERATED ESSAYS -->
+        <h2 class="year">2026</h2>
+        <ul class="entries">
+          <li><time datetime="2026-12-29">12-29</time><a href="notes/reader.html?id=creative-illusion-in-the-ai-era">AI 时代的创造性幻觉</a></li>
+          <li><time datetime="2026-12-27">12-27</time><a href="notes/reader.html?id=zombie-culture-and-religion">当死者重新站立：丧尸文化背后的宗教隐喻</a></li>
+        </ul>
+        <!-- END GENERATED ESSAYS -->
+      </section>
+    </main>
+    <section class="art" id="art" aria-label="静态花朵字符艺术"><pre id="flower" aria-hidden="true">
 
-    <hr>
-    <section id="essays" class="entry-list" aria-labelledby="essays-title">
-      <h2 id="essays-title">随笔</h2>
-      <!-- BEGIN GENERATED ESSAYS -->
-      <ul>
-        <li><time datetime="2026-12-29">2026-12-29</time> — <a href="notes/reader.html?id=creative-illusion-in-the-ai-era">AI 时代的创造性幻觉</a></li>
-        <li><time datetime="2026-12-27">2026-12-27</time> — <a href="notes/reader.html?id=zombie-culture-and-religion">当死者重新站立：丧尸文化背后的宗教隐喻</a></li>
-      </ul>
-      <!-- END GENERATED ESSAYS -->
-    </section>
 
-    <hr>
-    <section id="posts" class="entry-list" aria-labelledby="posts-title">
-      <h2 id="posts-title">笔记</h2>
-      <!-- BEGIN GENERATED NOTES -->
-      <ul>
-        <li><time datetime="2026-12-09">2026-12-09</time> — <a href="notes/reader.html?id=ubuntu-chatgpt-desktop">Ubuntu 26.04 上 ChatGPT 桌面端启动与代理问题排查</a></li>
-        <li><time datetime="2026-10-25">2026-10-25</time> — <a href="notes/reader.html?id=mcp-sqlite">从一次数据库查询理解 MCP：协议、进程通信与模型工具调用</a></li>
-        <li><time datetime="2026-10-25">2026-10-25</time> — <a href="notes/reader.html?id=go-slice">Go 切片（Slice）知识点梳理</a></li>
-        <li><time datetime="2026-10-18">2026-10-18</time> — <a href="notes/reader.html?id=decision-paradigms">为什么需要不同的 Agent 决策范式？</a></li>
-        <li><time datetime="2026-10-16">2026-10-16</time> — <a href="notes/reader.html?id=go-value-reference">Go 中的值类型和引用类型</a></li>
-        <li><time datetime="2026-10-09">2026-10-09</time> — <a href="notes/reader.html?id=go-worker-pool">Go 并发 Worker Pool 经典代码</a></li>
-        <li><time datetime="2026-10-01">2026-10-01</time> — <a href="notes/reader.html?id=linux-process-memory">从 python app.py 看懂 Linux 进程与内存</a></li>
-        <li><time datetime="2026-09-17">2026-09-17</time> — <a href="notes/reader.html?id=tool-orchestration">Agent 多工具编排：从并行调用到可靠执行</a></li>
-        <li><time datetime="2026-09-11">2026-09-11</time> — <a href="notes/reader.html?id=branchable-session">Agent 的可分支 Session：把对话历史建模为树</a></li>
-        <li><time datetime="2026-09-10">2026-09-10</time> — <a href="notes/reader.html?id=go-process-thread-goroutine">程序、进程、线程与 goroutine</a></li>
-        <li><time datetime="2026-08-28">2026-08-28</time> — <a href="notes/reader.html?id=phoneagent-state">Agent 状态与事件驱动架构</a></li>
-        <li><time datetime="2026-08-25">2026-08-25</time> — <a href="notes/reader.html?id=visual-coordinates">视觉智能体的跨模型坐标协议</a></li>
-        <li><time datetime="2026-08-20">2026-08-20</time> — <a href="notes/reader.html?id=ubuntu-docker-proxy">Ubuntu 安装 Docker Engine 与本地代理配置</a></li>
-        <li><time datetime="2026-08-20">2026-08-20</time> — <a href="notes/reader.html?id=ubuntu-chatgpt">Ubuntu 26.04 上 ChatGPT 桌面端消息发送失败排查</a></li>
-        <li><time datetime="2026-08-20">2026-08-20</time> — <a href="notes/reader.html?id=go-pointer-addressability">Go 语言指针与可寻址性</a></li>
-        <li><time datetime="2026-08-10">2026-08-10</time> — <a href="notes/reader.html?id=context-cancel-ticker-goroutine">Go 并发经典案例：Context 取消、Ticker 与 goroutine 退出同步</a></li>
-        <li><time datetime="2026-06-15">2026-06-15</time> — <a href="notes/reader.html?id=mcp-function-calling-skills">理解 MCP、Function Calling 与 Skills：AI Agent 的三种能力机制</a></li>
-        <li><time datetime="2026-06-10">2026-06-10</time> — <a href="notes/reader.html?id=nat-traversal">NAT Traversal：内网穿透原理</a></li>
-        <li><time datetime="2026-06-01">2026-06-01</time> — <a href="notes/reader.html?id=function-calling">OpenAI Function Calling：从工具协议到可靠执行循环</a></li>
-        <li><time datetime="2026-05-21">2026-05-21</time> — <a href="notes/reader.html?id=react">ReAct：让 Agent 在行动与反馈中修正自己</a></li>
-        <li><time datetime="2026-05-09">2026-05-09</time> — <a href="notes/reader.html?id=proxy-traffic">代理网络的流量链路</a></li>
-        <li><time datetime="2026-04-30">2026-04-30</time> — <a href="notes/reader.html?id=pytorch-ops">PyTorch 高频核心算子</a></li>
-        <li><time datetime="2026-04-16">2026-04-16</time> — <a href="notes/reader.html?id=linux-basics">一些 Linux 基础使用命令</a></li>
-        <li><time datetime="2026-04-06">2026-04-06</time> — <a href="notes/reader.html?id=llm-memory">Agent 的记忆系统：从上下文到可检索状态</a></li>
-        <li><time datetime="2025-09-20">2025-09-20</time> — <a href="notes/reader.html?id=python-async">Python Async/Await：协程与异步编程</a></li>
-        <li><time datetime="2025-08-23">2025-08-23</time> — <a href="notes/reader.html?id=mf5681">海康威视 MF5681（800 万 4K USB 摄像头）Ubuntu 使用记录</a></li>
-        <li><time datetime="2025-06-15">2025-06-15</time> — <a href="notes/reader.html?id=seed-42">为什么随机种子常用 42？</a></li>
-      </ul>
-      <!-- END GENERATED NOTES -->
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>© 2026 Wenhao Liu · <a href="#top">回到顶部</a></p>
+                                  5A5AXs
+                                ;5222X2ri
+                               ;2h5223XArr      ,X5352;
+                  ,AX2Xss:     h5M3MhM32si;   A2h5322XAX
+                  AA52ssrss:: A5HMMHMMh52si,AhhHhMM2AXXX;
+                 :5X5A3X522Xis33;55AXXM335.3MMMMHhMh5XXr,
+                 r553553h3255AhX53hM25A:hs33GMG:r:Mhh2Ar:
+                  25hMHhhHhh5.A3HMMHh53A;X3hAhMM3335h5ri.
+                  23HG;.,GHh5hAMMSSGHh5ArAsHMMMMhhAX,XX: .rAAr:,
+             .  ,, MXXAsArXri5hMGSS:iMM5X3hhSG#GG32X;3h3h3hM535A5X
+         ;iXiir:s:ri32h3522AXs55M3hHH3A A5MMGSSGH33s,hHHGHHH3352255
+        rsArXXsAX2X.Ah3hGHMh3XAAhMSMSh3A33HGHM  H3AshhGHMMHH333AAAA
+        XAAs22335h5323MGHGGGh3,s.MMHHGhAX55MSMHHHis;iX2s.GHMMhA2AX;
+        iXA2Ah5h3M3335h3M5535Xsri3MHHM32Ah3M#GSGh2MMMMhHH3323A2sr;
+         s2A5hhhhh33335555h3h35A A25hh 2A5MMGGHM2.MMMHHMMhhA5rXr
+          ;25hHhh.:i;si, HMMM3h3AXA3his23hhMHM22rhGhMSMhM532si.
+            X3h:isssXAXA5;MhM3hh3XAHAsS3X32A5Ai:hM3hHHhM55sriMhhr
+            .:iAAsAh22hhh322235A2sMsMHX5HAssr;hhM3hsM3522X,HGHh3522;
+          .,;;s2522hM33h55:r;;iXr3AG5AhMAMh 5M3GSGSH3XiiHMHHGMGh55AA2
+        ::rsrrAX222M3Mh5;A5XXAX5s;SX2MXA#2s;2M3HMMHhhi32 MHMHH35355XXA
+       ri;ssA55h3;25323;A225M2h22ssGhXHMrAAsX:22AA55,Ghh52MGM3h222AXAA
+      :Xsrss253hH3532AiX5h3hM52AX;::Xrii,2352X::.5hGMMHG33h;525s2XAss.
+      ,XXr2XA235M355.;;X 5h2352r X552XA; 33h3h2i 25h3HHH5322rArii;i,
+        XsrAA2hh323,rrs25h2h2XA:A22255ssX2MhMh33XX2A52h335A2 :.:
+           ;sAA352A:rAAA55h3A5srX5hh2As s23353hhAXrsssAXXAX 3i
+                ,i,iss525MM5AAsrXh5M5AXir,sA323.33r23MhMGHH332r
+              .,:r,iXs52225AA;r.s535r25X;XAh3MHhMh5h333hHh5MA2A:
+              .;:rAAiXXX2XXXr,rA52M5h522sss2hMMh555A55h33535X5ss
+              ;iiXA533h55h22r;sAAh5MM2AA ;iAX5253A5iA25XAAAXAA2s
+             ,;irr2sX32h335As :is5352A2X,2:;iAAX5A22;i;rsrrsr2AX
+             ,srXrX2sXA52A;irsrXAAA52A2r:A23.r;sA;25  :.;;;srs;
+               srsAXsAr. .:,sA5;issX A5XXAA5h5hMM3A2
+                          .i;is255hh25A :rssX53A3A52
+                          :.i;iXX52A22A3.;rsiXAAA2rr
+                          .:rssXrsXrX 5A .,,;isssAr.
+                           .;irAsrr;  23   .:;XAAX
+                             :irr     5A
+                                      A2;srr
+                                     i5Aiiisiir
+                                     A2rrsrrirsr
+                                    A25
+                                    A3
+                                    35
+                                    32
+                                    52
+</pre></section>
+  </div>
+  <footer lang="en">
+    <span>Shanghai, China</span>
+    <span>© 2026 Wenhao Liu</span>
   </footer>
+  <script src="assets/js/home.js?v=20261229-3"></script>
 </body>
 </html>

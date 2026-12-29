@@ -4,9 +4,11 @@
 
 ## 视觉设计
 
-首页按关于、项目、随笔、笔记排列。首页和阅读器使用 Tailwind CSS Typography 的 `prose` 样式，配合 `tools/site.css` 调整中文行距、链接、代码块和表格。宽表格和代码块在窄屏上可以单独横向滚动。至少有三个二级标题的文章在篇首提供可折叠的目录。
+首页左侧为主导航，中间是自我陈述和联系方式，右侧是静态字符花。手机上导航移至顶部，字符花排在正文下方。技术笔记和随笔按年份分组、日期倒序排列。
 
-修改 `tools/site.css` 或页面里的 Tailwind 样式类后，在仓库根目录运行以下命令，并提交生成的 `assets/css/site.css`。GitHub Pages 直接使用这份 CSS。
+技术笔记使用无衬线字体，右侧目录根据二级标题生成并标出当前章节，窄屏上可在篇首展开。随笔使用衬线字体和较窄的正文栏。宽表格和代码块可以单独横向滚动。
+
+修改 `tools/site.css` 后，在仓库根目录运行以下命令，并提交生成的 `assets/css/site.css`。GitHub Pages 直接使用这份 CSS。
 
 ```bash
 npm ci
@@ -15,8 +17,8 @@ npm run build:css
 
 ## 页面
 
-- `index.html`：个人介绍、联系方式、教育经历、获奖、项目，以及各自按日期倒序排列的随笔和技术笔记
-- `notes/index.html`：将旧笔记列表地址跳转至首页笔记区
+- `index.html` 提供首页、项目、技术笔记和随笔四个栏目。`assets/js/home.js` 根据 `#home`、`#projects`、`#notes`、`#essays` 切换栏目，兼容旧链接 `#posts`。禁用 JavaScript 时，四个栏目依次显示。
+- `notes/index.html` 将旧笔记列表地址跳转至技术笔记。
 - `notes/reader.html`：Markdown 笔记阅读器
 - `posts/`：Markdown 原文与笔记图片；新增正文继续放在这里
 - `assets/vendor/vditor/`：自托管的 Vditor 3.10.6 运行时，用于 Markdown、KaTeX 和 Mermaid
@@ -71,4 +73,4 @@ python3 -m http.server 8000
 4. 选择 `main` 分支和 `/ (root)` 目录。
 5. 保存并等待部署完成。
 
-阅读器用 Vditor 解析并净化 CommonMark/GFM 输出，修正正文中的相对链接和图片路径，按需渲染 KaTeX 公式和 Mermaid 图表。代码用原生 HTML 等宽文本显示。Mermaid 使用 `strict` 安全级别。运行时不依赖 CDN。升级 Vditor 时，需要同步更新 HTML 的版本标记并检查公式、图表和代码块。
+阅读器用 Vditor 解析并净化 CommonMark/GFM 输出，修正正文中的相对链接和图片路径，按需渲染 KaTeX 公式和 Mermaid 图表。代码块提供复制按钮，已标明语言的代码按需使用本地 Highlight.js 高亮。Mermaid 使用 `strict` 安全级别。运行时不依赖 CDN。升级 Vditor 时，需要同步更新 HTML 的版本标记并检查公式、图表和代码块。

@@ -196,23 +196,31 @@ def render_catalog(notes):
 
 
 def render_home_section(source, notes, marker):
-    start = f"      <!-- BEGIN GENERATED {marker} -->\n"
-    end = f"      <!-- END GENERATED {marker} -->\n"
+    start = f"        <!-- BEGIN GENERATED {marker} -->\n"
+    end = f"        <!-- END GENERATED {marker} -->\n"
     before, _, rest = source.partition(start)
     _, closing_marker, after = rest.partition(end)
     if not closing_marker or source.count(start) != 1 or source.count(end) != 1:
         raise ValueError(f"首页必须有且只有一组 {marker} 列表生成标记")
 
-    lines = ["      <ul>"]
+    lines = []
+    year = None
     for note in notes:
         date = note["date"]
+        if year != date[:4]:
+            if year:
+                lines.append("        </ul>")
+            year = date[:4]
+            lines.append(f'        <h2 class="year">{year}</h2>')
+            lines.append('        <ul class="entries">')
         title = escape(note["title"])
         lines.append(
-            f'        <li><time datetime="{date}">{date}</time> — '
+            f'          <li><time datetime="{date}">{date[5:]}</time>'
             f'<a href="notes/reader.html?id={note["id"]}">{title}</a></li>'
         )
-    lines.append("      </ul>")
-    return before + start + "\n".join(lines) + "\n" + end + after
+    if year:
+        lines.append("        </ul>")
+    return before + start + "".join(line + "\n" for line in lines) + end + after
 
 
 def main():
