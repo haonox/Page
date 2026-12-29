@@ -3,6 +3,13 @@
 window.noteCatalog = {
   "notes": [
     {
+      "id": "letter-to-future-self",
+      "date": "2026-12-31",
+      "title": "写给未来的自己",
+      "path": "posts/写给未来的自己.md",
+      "category": "essay"
+    },
+    {
       "id": "creative-illusion-in-the-ai-era",
       "date": "2026-12-19",
       "title": "AI 时代的创造性幻觉",
