@@ -3,6 +3,13 @@
 window.noteCatalog = {
   "notes": [
     {
+      "id": "creative-illusion-in-the-ai-era",
+      "date": "2026-12-29",
+      "title": "AI 时代的创造性幻觉",
+      "path": "posts/AI 时代的创造性幻觉.md",
+      "category": "essay"
+    },
+    {
       "id": "zombie-culture-and-religion",
       "date": "2026-12-27",
       "title": "当死者重新站立：丧尸文化背后的宗教隐喻",
