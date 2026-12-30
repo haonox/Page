@@ -76,6 +76,11 @@ footer {
   border-bottom: 1px solid #eee;
 }
 .entries small { display: block; color: var(--muted); }
+.entries h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.project-intro { grid-column: 2; font-size: 14px; color: #444; }
+.project-intro p { margin: 0 0 1em; }
+.project-intro p:last-child { text-wrap: balance; }
+.project-intro strong { color: #252525; font-weight: 600; white-space: nowrap; }
 main a[href] { text-decoration: underline; text-underline-offset: 3px; }
 main a[href]:hover { text-decoration-thickness: 2px; }
 
@@ -206,6 +211,7 @@ pre code { font: inherit; }
   .art pre { font-size: clamp(4px, 1.25vw, 7px); }
   footer { padding: 24px; gap: 20px; }
   .entries li { grid-template-columns: 78px minmax(0, 1fr); }
+  .project-intro { grid-column: 1 / -1; }
   h1 { font-size: 21px; }
   .reading h1 { font-size: 25px; }
   #article h2 { font-size: 21px; }

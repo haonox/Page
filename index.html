@@ -10,7 +10,7 @@
   <meta property="og:url" content="https://haonox.github.io/Page/">
   <meta name="twitter:card" content="summary">
   <title>刘文豪 / Wenhao Liu</title>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261229-3">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261230">
 </head>
 <body id="top">
   <div class="layout">
@@ -54,8 +54,26 @@
         <p>后端与 Agent 系统项目 <span class="muted">· 规划中</span></p>
         <h2>竞赛实践</h2>
         <ul class="entries">
-          <li><time datetime="2026-10">2026.10</time><div>多模态遥感大模型<small>中国青年科技创新“揭榜挂帅”擂台赛</small></div></li>
-          <li><time datetime="2026-11">2026.11</time><div>多模态情绪识别<small>“华为杯”研究生数学建模竞赛</small></div></li>
+          <li>
+            <time datetime="2026-10">2026.10</time>
+            <div>
+              <h3>多模态遥感大模型</h3>
+              <small>中国青年科技创新“揭榜挂帅”擂台赛</small>
+            </div>
+            <div class="project-intro">
+              <p>本项目面向星载及边缘计算环境下算力受限、存储受限和高分辨率遥感影像解译的需求，设计并实现了一套轻量化多任务遥感多模态推理系统。</p>
+              <p>系统以 Qwen3-VL-4B-Instruct 为共享视觉语言底座，通过 LoRA 参数高效微调构建可独立切换的任务适配器，实现视觉问答、图像描述、语言条件空间定位和双时相变化描述四类遥感理解任务。在此基础上，设计统一任务调度器，根据运行配置与任务类型，自动匹配相应的模型适配器、视觉预处理策略、生成参数及输出解析规则，实现多任务的统一接入与差异化推理。</p>
+              <p>针对资源受限环境，系统进一步引入 NF4 低比特量化、任务自适应视觉计算、模型顺序驻留及连续推理机制，在降低模型存储与运行资源开销的同时，避免重复加载模型所产生的额外开销。实验结果表明，单个 LoRA 适配器的参数量仅占共享底座的 <strong>0.74%</strong>，连续推理机制在保持核心输出一致的前提下，实现了相较逐请求初始化推理方式约 <strong>6.28 倍</strong>的端到端吞吐提升。</p>
+              <p>最终，项目形成了一套集多任务模型适配、任务调度、资源控制和结构化输出于一体的离线推理系统，为遥感影像的近源智能解译与后续星载硬件部署提供了软件基础。</p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-11">2026.11</time>
+            <div>
+              <h3>多模态情绪识别</h3>
+              <small>“华为杯”研究生数学建模竞赛</small>
+            </div>
+          </li>
         </ul>
       </section>
 
